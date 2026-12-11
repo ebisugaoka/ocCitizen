@@ -6,8 +6,8 @@
 		margin-block: var( --space-xxs );
 		// Longhand, as CSSJanus does not mirror a shorthand of var() calls.
 		// The extra rail width gives the toggle's target a full 24px.
-		margin-left: ~'calc( var( --space-xs ) + var( --border-width-thick ) )';
-		border-left: var( --border-width-thick ) solid var( --border-color-base );
+		margin-left: ~'calc( var( --space-xs ) + var( --border-width-medium, 2px ) )';
+		border-left: var( --border-width-medium, 2px ) solid var( --border-color-base );
 
 		// Reset padding on the direct child list since indentation is only for sublists
 		> .citizen-toc-list {
@@ -66,11 +66,11 @@
 		top: 0;
 		left: 0;
 		z-index: 1;
-		width: var( --border-width-thick );
+		width: var( --border-width-medium, 2px );
 		height: var( --indicator-unit-height, 2rem );
-		margin-left: ~'calc( var( --border-width-thick ) * -1 )';
+		margin-left: ~'calc( var( --border-width-medium, 2px ) * -1 )';
 		background-color: var( --color-progressive );
-		border-radius: var( --border-width-thick );
+		border-radius: var( --border-width-medium, 2px );
 		// Use transform for GPU-composited animation instead of top/height
 		transform: translateY( var( --indicator-top, 0 ) ) scaleY( var( --indicator-scale, 0 ) );
 		transform-origin: top center;
@@ -125,7 +125,7 @@
 		--size-icon: var( --font-size-x-small );
 		position: absolute;
 		top: @offset-toc-node;
-		left: ~'calc( var( --border-width-thick ) / -2 - @{size-toc-node} / 2 )';
+		left: ~'calc( var( --border-width-medium, 2px ) / -2 - @{size-toc-node} / 2 )';
 		// Above the rail gap and the indicator
 		z-index: 3;
 		display: grid;
@@ -142,7 +142,7 @@
 		// Insets count from inside the border.
 		&::after {
 			position: absolute;
-			inset: ~'calc( var( --border-width-base ) * -1 - @{offset-toc-node} )' ~'calc( @{size-toc-node} / 2 - var( --border-width-thick ) / 2 - var( --border-width-base ) - @{spacing-75} )';
+			inset: ~'calc( var( --border-width-base ) * -1 - @{offset-toc-node} )' ~'calc( @{size-toc-node} / 2 - var( --border-width-medium, 2px ) / 2 - var( --border-width-base ) - @{spacing-75} )';
 			content: '';
 		}
 
@@ -177,9 +177,9 @@
 	.citizen-toc-level-1:has( > .citizen-toc-toggle )::before {
 		position: absolute;
 		top: @offset-toc-node;
-		left: ~'calc( var( --border-width-thick ) * -1 )';
+		left: ~'calc( var( --border-width-medium, 2px ) * -1 )';
 		z-index: 2;
-		width: var( --border-width-thick );
+		width: var( --border-width-medium, 2px );
 		height: @size-toc-node;
 		content: '';
 		background-color: var( --color-surface-0 );
