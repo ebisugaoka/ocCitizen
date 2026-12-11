@@ -148,8 +148,8 @@
 		position: absolute;
 		top: 0;
 		bottom: 0;
-		left: ~'calc( var( --border-width-thick ) + 1px )';
-		width: var( --border-width-thick );
+		left: ~'calc( var( --border-width-medium, 2px ) + 1px )';
+		width: var( --border-width-medium, 2px );
 		content: '';
 		background: var( --border-color-base );
 	}
@@ -184,7 +184,7 @@
 		width: 8px;
 		height: 8px;
 		margin-top: 7px;
-		outline: 4px solid var( --color-surface-0 );
+		outline: var( --border-width-thick, 4px ) solid var( --color-surface-0 );
 		content: '';
 		background-color: var( --color-subtle );
 		border-radius: 100%;
