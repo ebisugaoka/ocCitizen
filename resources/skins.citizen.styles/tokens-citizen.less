@@ -78,16 +78,16 @@
 	--space-md: var( --space-unit );
 	--space-lg: calc( 1.25 * var( --space-unit ) );
 	--space-xl: calc( 1.5 * var( --space-unit ) );
-	--space-xxl: calc( 2 * var( --space-unit ) );
+	--space-xxl: calc( 1.75 * var( --space-unit ) );
+	--space-3xl: calc( 2 * var( --space-unit ) );
 	.mixin-citizen-content-space( var( --space-md ) );
 
 	// Multiples of the heading's own font size. Both heading markups read these,
 	// so they cannot drift apart.
-	--heading-space-h1-h2: 2;
-	--heading-space-h3-h4: 1.5;
-	--heading-space-h5-h6: 1.25;
-	// Many wikis expect headings to carry a bottom margin.
-	--heading-space-end: 0.25;
+	--heading-space-h1-h2: 0;
+	--heading-space-h3-h4: 0;
+	--heading-space-h5-h6: 0;
+	--heading-space-end: 0;
 
 	// Transition
 	--transition-timing-function-ease: cubic-bezier( 0.2, 0, 0, 1 );
@@ -97,7 +97,7 @@
 	// Transform
 	// Add affordance to thumbnails to replace magnify icon
 	// On hover, enlarge the image to inform the user that a full-size image will be shown (to MMV or file page)
-	--transform-image-hover: scale( 1.1 );
+	--transform-image-hover: none;
 
 	// Card open animation — closed-state direction tokens.
 	// Each name describes the direction the card visually expands; the trigger
@@ -116,8 +116,12 @@
 	// Codex Design Tokens but not included as CSS variables
 	--border-base: var( --border-width-base ) solid var( --border-color-base );
 	--border-subtle: var( --border-width-base ) solid var( --border-color-subtle );
+	--border-muted: var( --border-width-base ) solid var( --border-color-muted );
+	--border-emphasized: var( --border-width-base ) solid var( --border-color-emphasized );
 	--border-width-base: 1px;
-	--border-width-thick: 2px;
+	--border-width-medium: 2px;
+	--border-width-semi-thick: 3px;
+	--border-width-thick: 4px;
 	--border-radius-base: 4px;
 	--border-radius-sharp: 0;
 	--border-radius-pill: 9999px;
@@ -129,10 +133,16 @@
 	--font-family-base: @font-family-base;
 	--font-family-serif: @font-family-serif;
 	--font-family-monospace: @font-family-monospace;
+	--font-weight-hairline: 100;
+	--font-weight-thin: 200;
+	--font-weight-light: 300;
 	--font-weight-normal: 400;
-	--font-weight-medium: calc( var( --font-weight-normal ) + 100 );
-	--font-weight-semi-bold: calc( var( --font-weight-normal ) + 200 );
-	--font-weight-bold: calc( var( --font-weight-normal ) + 300 );
+	--font-weight-medium: 500;
+	--font-weight-semi-bold: 600;
+	--font-weight-bold: 700;
+	--font-weight-heavy: 800;
+	--font-weight-black: 900;
+	
 	--font-family-overline: var( --font-family-base );
 	--font-weight-overline: var( --font-weight-medium );
 	--font-size-overline: var( --font-size-small );
